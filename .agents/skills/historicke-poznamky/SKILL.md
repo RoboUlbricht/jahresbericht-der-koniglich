@@ -18,6 +18,7 @@ Analyzuj poskytnutý historický článok alebo text z URL a priprav k nemu vecn
 ## Využitie MCP servera `geologovia` (ak je pripojený)
 - **Hromadné párovanie názvov:** Výraznejšie dobové názvy z textu (lokality, bane, štôlne, huty, žily, minerály, osoby, úrady) najprv hromadne over cez `entities_resolve` (max. 50 názvov na jedno volanie) a podľa potreby doplň cez `entities_search`, aby sa držali jednotné kanonické slovenské názvy, regióny, nadradené lokality a historické aliasy.
 - **Súvislosti naprieč článkami:** Pri kľúčových alebo opakujúcich sa entitách použi `entities_get` na overenie vzťahov a už spracovaných článkov, v ktorých sa lokalita či osoba vyskytla, aby boli poznámky konzistentné naprieč celou sériou.
+- **Archívne odkazy a pramene (`archive_refs_search`):** Pri významných lokalitách, banských dielach, hutách alebo osobách vyhľadaj cez `archive_refs_search` (podľa slugu `entity`, textu `query` alebo rokov `yearFrom`/`yearTo`) súvisiace archívne signatúry a dobové fakty z už spracovaných článkov, štúdií a PDF.
 - **Priebežne dopĺňaný register:** Ber do úvahy, že `geologovia` je neúplný a postupne sa plní (napr. `entities` pokrýva len časť nariadení a `places_*` môže byť prázdne). Ak sa entita nenájde, neznamená to, že neexistuje — vždy ju ďalej overuj v primárnom prameni a cez `search_web`.
 - **Len na čítanie:** Zápisové nástroje (napr. `places_upsert_planned`) nikdy nevolaj automaticky; nové lokality alebo chýbajúce historické aliasy iba navrhni používateľovi na doplnenie.
 
