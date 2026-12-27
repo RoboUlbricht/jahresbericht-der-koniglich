@@ -25,7 +25,7 @@ Cesta k cieľovému `.md` súboru (napr. `data/sammlung-der-berggesetze/1579/155
    *(Pri veľmi dlhých článkoch možno obmedziť objem nemeckého textu parametrom `--max-de-chars 30000`.)*
 2. Načítaj celý cieľový `.md` súbor cez `read_file`.
 3. Načítaj aktuálne pravidlá zo súboru `.agents/skills/historicke-poznamky/SKILL.md` (ak si ich ešte v konverzácii nečítal).
-4. Ak je pripojený MCP server `geologovia`, vyber z textu kľúčové dobové názvy (miesta, banské diela, huty, žily, osoby, úrady) a hromadne ich spáruj cez `entities_resolve` (doplnené o `entities_search` / `entities_get` pre kľúčové alebo nejednoznačné položky). Pre hlavné lokality, banské diela a časové obdobie textu over aj archívne a pramenné odkazy cez `archive_refs_search`. Ak sa k článku majú pripravovať aj štruktúrované metadáta (`articles.meta`), načítaj povolenú taxonómiu cez `taxonomy_get`. Zápisové nástroje (`places_upsert_planned`) nevolaj automaticky.
+4. Ak je pripojený MCP server `geologovia`, vyber z textu kľúčové dobové názvy (miesta, banské diela, huty, žily, osoby, úrady) a hromadne ich spáruj cez `entities_resolve` (doplnené o `entities_search` / `entities_get` pre kľúčové alebo nejednoznačné položky). Pre hlavné lokality, banské diela a časové obdobie textu over aj archívne a pramenné odkazy cez `archive_refs_search`. Ak text spomína konkrétne banské diela, žily, vodné diela alebo lokálne toponymá, skontroluj cez `maps_list` dostupnosť historických máp daného revíru a over ich polohu, okolie (`lat`/`lng`/`radiusM`) a výškový profil (`region: "profile"`) cez `maps_search` (skúšaj slovenské, nemecké aj maďarské tvary mien). Ak sa k článku majú pripravovať aj štruktúrované metadáta (`articles.meta`), načítaj povolenú taxonómiu cez `taxonomy_get`. Zápisové nástroje (`places_upsert_planned`) nevolaj automaticky.
 
 ---
 
@@ -44,7 +44,7 @@ Cesta k cieľovému `.md` súboru (napr. `data/sammlung-der-berggesetze/1579/155
 ---
 
 ## Fáza 3: Historické poznámky pre súčasného čitateľa
-1. **Najvyšší model a dôsledné overovanie:** Historické poznámky spracúvaj vždy najvyšším dostupným modelom (ak hlavná konverzácia beží na nižšom/rýchlejšom modeli alebo túto fázu deleguješ cez `invoke_subagent`, explicitne nastav `Model: "pro"`). Využi `dePages`, `publication`, `toponymMatches` z výstupu `extract-context.mjs` a výsledky z MCP servera `geologovia` (kanonické slovenské názvy, nadradené lokality, revíry, vzťahy, odkazy na súvisiace články a archívne pramene z `archive_refs_search`); položky, ktoré v `geologovia` zatiaľ chýbajú alebo sú nejasné, ako aj menej známe historické osoby, hrady, panstvá, staré toponymá či regionálne merné jednotky aktívne overuj cez `search_web`.
+1. **Najvyšší model a dôsledné overovanie:** Historické poznámky spracúvaj vždy najvyšším dostupným modelom (ak hlavná konverzácia beží na nižšom/rýchlejšom modeli alebo túto fázu deleguješ cez `invoke_subagent`, explicitne nastav `Model: "pro"`). Využi `dePages`, `publication`, `toponymMatches` z výstupu `extract-context.mjs` a výsledky z MCP servera `geologovia` (kanonické slovenské názvy, nadradené lokality, revíry, vzťahy, odkazy na súvisiace články, archívne pramene z `archive_refs_search` a georeferencované polohy či výškové profily z `maps_search` so zohľadnením `confidence`, `verified` a časového odstupu mapy); položky, ktoré v `geologovia` zatiaľ chýbajú alebo sú nejasné, ako aj menej známe historické osoby, hrady, panstvá, staré toponymá či regionálne merné jednotky aktívne overuj cez `search_web`.
 2. Striktne dodržuj všetky zásady zo skillu [historicke-poznamky](../historicke-poznamky/SKILL.md):
    - žiadna všeobecná encyklopedická vata — každá poznámka ide priamo k veci,
    - toponymia vždy v trojici: `Dobový tvar v texte -> Súčasný úradný názov -> Stručné terénne/geografické upresnenie`,
@@ -76,4 +76,4 @@ Cesta k cieľovému `.md` súboru (napr. `data/sammlung-der-berggesetze/1579/155
    - spracovaný súbor, rozsah strán a použité podklady (`deSource`, skeny),
    - zoznam opravených zlomov strán a odstránených OCR artefaktov (vrátane prípadných jazykových opráv oproti nemčine),
    - stručný prehľad doplnených poznámok a prípadné miesta na manuálnu kontrolu používateľom,
-   - ak bol použitý MCP server `geologovia`, stručne uveď spárované entity/súvisiace články a navrhni nové lokality či chýbajúce historické aliasy vhodné na neskoršie doplnenie (bez automatického zápisu do registra).
+   - ak bol použitý MCP server `geologovia`, stručne uveď spárované entity/súvisiace články, prípadné využité archívne odkazy a mapové nálezy (vrátane neistých čítaní `confidence: "low"`), a navrhni nové lokality či chýbajúce historické aliasy vhodné na neskoršie doplnenie (bez automatického zápisu do registra).
